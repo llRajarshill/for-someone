@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Tanushka ❤️</title>
+<meta name="description" content="A little corner of the universe, made for you.">
+
+<!-- Elegant display serif for headings + soft rounded sans for body -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     AMBIENT BACKGROUND — fixed behind every section, all the way through
+     Canvas paints stars + shooting stars. The moon + gradient nebula
+     are plain divs so they're easy to nudge in CSS.
+     ============================================================ -->
+<div class="sky" aria-hidden="true">
+  <canvas id="stars-canvas"></canvas>
+  <div class="nebula nebula--one"></div>
+  <div class="nebula nebula--two"></div>
+  <div class="moon" id="moon"></div>
+  <div class="particles" id="particles"></div>
+</div>
+
+<!-- Floating hearts spawn into this layer (kept separate so z-index & cleanup stay simple) -->
+<div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ============================================================
+       1. LANDING
+       ============================================================ -->
+  <section id="landing" class="section section--landing">
+    <div class="landing__content reveal" data-reveal>
+      <p class="eyebrow">a small universe, built for one person</p>
+      <h1 class="landing__title">Hey Tanushka <span class="heart">❤️</span></h1>
+
+      <!-- EDIT HERE: intro message -->
+      <p class="landing__text">
+        I made this little corner of the universe just for you.<br>
+        Every star, every word and every little detail here was created while thinking about you.
+      </p>
+      <p class="landing__text landing__text--soft">
+        So don't rush&hellip;<br>
+        Scroll slowly.<br>
+        I hope this makes you smile. <span class="heart">❤️</span>
+      </p>
+
+      <button class="btn btn--glow" id="begin-btn" type="button">
+        <span>Begin Our Story</span> <span class="heart">❤️</span>
+      </button>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. OUR STORY — animated timeline
+       EDIT HERE: all memories live in script.js -> const storyEvents
+       ============================================================ -->
+  <section id="story" class="section">
+    <header class="section__header reveal" data-reveal>
+      <p class="eyebrow">chapter one</p>
+      <h2 class="section__title">Our Story</h2>
+      <p class="section__subtitle">Every little moment that led us here.</p>
+    </header>
+
+    <div class="timeline" id="timeline">
+      <!-- timeline items injected by script.js -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. REASONS I LOVE YOU — 30 swipeable glass cards
+       EDIT HERE: script.js -> const reasons (array of 30 strings)
+       ============================================================ -->
+  <section id="reasons" class="section">
+    <header class="section__header reveal" data-reveal>
+      <p class="eyebrow">chapter two</p>
+      <h2 class="section__title">Reasons I Love You</h2>
+      <p class="section__subtitle">Swipe through — there are thirty. There will always be more.</p>
+    </header>
+
+    <div class="reasons__track" id="reasons-track">
+      <!-- reason cards injected by script.js -->
+    </div>
+    <div class="reasons__progress" aria-hidden="true">
+      <div class="reasons__progress-bar" id="reasons-progress-bar"></div>
+    </div>
+    <p class="reasons__counter" id="reasons-counter">01 / 30</p>
+  </section>
+
+  <!-- ============================================================
+       4. LOVE LETTER — tap the envelope
+       EDIT HERE: the letter text is inside .letter__body below
+       ============================================================ -->
+  <section id="letter" class="section">
+    <header class="section__header reveal" data-reveal>
+      <p class="eyebrow">chapter three</p>
+      <h2 class="section__title">A Love Letter</h2>
+      <p class="section__subtitle">Tap the envelope, whenever you're ready.</p>
+    </header>
+
+    <div class="envelope-wrap reveal" data-reveal>
+      <button class="envelope" id="envelope" type="button" aria-label="Open the letter">
+        <span class="envelope__back"></span>
+        <span class="envelope__letter">
+          <span class="envelope__letter-inner">
+            <!-- EDIT HERE: your letter -->
+            <p class="letter__body">
+              My dearest Tanushka,<br><br>
+              If you're reading this, it means you slowed down &mdash; just like I asked.
+              Thank you for that. Thank you for every small thing you've never
+              noticed I noticed. The way you laugh at your own jokes before you
+              finish telling them. The way you make ordinary Tuesdays feel like
+              something worth remembering.<br><br>
+              I built this whole little universe because paper felt too small
+              for what I wanted to say, and words alone never quite cover it either.
+              So I borrowed the stars.<br><br>
+              Wherever we go from here, I already know I want you in it.<br><br>
+              Yours, always.
+            </p>
+          </span>
+        </span>
+        <span class="envelope__front">
+          <span class="envelope__seal">❤</span>
+        </span>
+      </button>
+      <p class="envelope__hint" id="envelope-hint">tap to open</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. LOVE METER
+       ============================================================ -->
+  <section id="meter" class="section">
+    <header class="section__header reveal" data-reveal>
+      <p class="eyebrow">chapter four</p>
+      <h2 class="section__title">Love Meter</h2>
+      <p class="section__subtitle">A completely scientific measurement.</p>
+    </header>
+
+    <div class="meter reveal" data-reveal>
+      <div class="meter__ring">
+        <svg viewBox="0 0 200 200" class="meter__svg">
+          <defs>
+            <linearGradient id="meterGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffd7ec"/>
+              <stop offset="100%" stop-color="#c3aeff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="88" class="meter__track"/>
+          <circle cx="100" cy="100" r="88" class="meter__fill" id="meter-fill"/>
+        </svg>
+        <div class="meter__value" id="meter-value">0%</div>
+      </div>
+      <div class="meter__error" id="meter-error">
+        <p class="meter__error-title">Error <span class="heart">❤️</span></p>
+        <p class="meter__error-text">Love exceeds measurable limits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. FUTURE TOGETHER — animated checklist
+       EDIT HERE: script.js -> const futureGoals
+       ============================================================ -->
+  <section id="future" class="section">
+    <header class="section__header reveal" data-reveal>
+      <p class="eyebrow">chapter five</p>
+      <h2 class="section__title">Future Together</h2>
+      <p class="section__subtitle">Some things I want us to check off, together.</p>
+    </header>
+
+    <ul class="checklist" id="checklist">
+      <!-- checklist items injected by script.js -->
+    </ul>
+  </section>
+
+  <!-- ============================================================
+       7. HIDDEN SURPRISE — the finale
+       ============================================================ -->
+  <section id="surprise" class="section section--surprise">
+    <div class="surprise__intro reveal" data-reveal>
+      <p class="eyebrow">one more thing</p>
+      <h2 class="section__title">Before You Go&hellip;</h2>
+      <p class="section__subtitle">There's one last thing hiding in the sky.</p>
+
+      <button class="btn btn--glow btn--final" id="surprise-btn" type="button">
+        <span>One Last Click</span> <span class="heart">❤️</span>
+      </button>
+    </div>
+
+    <div class="surprise__reveal" id="surprise-reveal">
+      <!-- EDIT HERE: final message -->
+      <p class="surprise__text">
+        If I had to choose again&hellip;<br>
+        I'd still choose you.<br>
+        Every single time.
+      </p>
+      <span class="heart heart--big">❤️</span>
+    </div>
+
+    <p class="footer-note">made with a very full heart, for Tanushka</p>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
